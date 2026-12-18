@@ -323,15 +323,16 @@ def solve_maze(m):
 
 def main():
     in_dir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
-    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
     name = os.listdir(in_dir)[0]
     with open(os.path.join(in_dir, name), 'rb') as fh:
         data = fh.read()
     answers = []
     for m in data.rstrip(b'\n').split(b'\n\n'):
         answers.append(str(solve_maze(m)))
-    stem = name[:-3] if name.endswith('.in') else name
-    with open(os.path.join(out_dir, stem + '.out'), 'w') as fh:
+    stem = os.path.splitext(os.path.basename(name))[0]
+    os.environ.setdefault('MAKEFUN_OUTPUT_DIR', '/output')
+    with open(os.path.join(os.environ['MAKEFUN_OUTPUT_DIR'],
+                           stem + '.out'), 'w') as fh:
         fh.write('\n'.join(answers) + '\n')
 
 
